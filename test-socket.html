@@ -1,0 +1,15 @@
+    <!doctype html>
+<meta charset="utf-8"/>
+<title>Socket Test</title>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+  const TOKEN = "<TOKEN>";
+  const socket = io("http://127.0.0.1:7788", {
+    extraHeaders: { Authorization: "Bearer " + TOKEN },
+    transports: ["websocket"]
+  });
+  socket.on("ready", d => console.log("ready:", d));
+  socket.on("signal:new", d => console.log("signal:new", d));
+  socket.on("connect_error", e => console.error("connect_error:", e.message));
+</script>
+<body><h1>Socket.io Test</h1><p>افتح Console</p></body>
